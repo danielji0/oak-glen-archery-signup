@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+  <title>Oak Glen Archery — Camper Sign-Up</title>
+  <meta name="description" content="Sign up for archery at Oak Glen." />
+  <meta name="theme-color" content="#2e4a34" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <p class="eyebrow">Oak Glen</p>
+      <h1>Oak Glen Archery</h1>
+      <p class="tagline">Camper Sign-Up · <a class="header-link" href="roster.html">See who's signed up</a></p>
+    </header>
+
+    <main>
+      <!-- ============ SIGN-UP FORM ============ -->
+      <section id="formCard" class="card hidden">
+        <h2 id="formTitle">Sign up for Archery</h2>
+        <p class="sub" id="formSub">Fill out one form per camper.</p>
+
+        <div id="errorBox" class="alert alert-error hidden"></div>
+
+        <form id="signupForm" novalidate>
+          <div class="field">
+            <label for="activity">Activity <span class="req">*</span></label>
+            <select id="activity" name="activity" required></select>
+          </div>
+
+          <div class="field">
+            <label for="fullName">Full name <span class="req">*</span></label>
+            <input id="fullName" name="fullName" type="text"
+                   placeholder="e.g. Jordan Rivera" autocomplete="name"
+                   required />
+          </div>
+
+          <div class="field">
+            <label for="ageGroup">Age group <span class="req">*</span></label>
+            <select id="ageGroup" name="ageGroup" required>
+              <option value="" disabled selected>Select age group…</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="locality">Locality <span class="req">*</span></label>
+            <select id="locality" name="locality" required>
+              <option value="" disabled selected>Select your city…</option>
+            </select>
+          </div>
+
+          <div class="btn-row form-actions">
+            <button type="button" id="backToHubBtn" class="btn btn-ghost hidden">Back</button>
+            <button type="submit" id="submitBtn" class="btn btn-primary">
+              Sign me up
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- ============ DEVICE HUB (multiple signups) ============ -->
+      <section id="hubCard" class="card locked-card hidden">
+        <div class="checkmark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="3"
+               stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+        </div>
+        <h2 id="hubTitle">Signups on this device</h2>
+        <p class="sub" id="hubSub">One phone or tablet can sign up several campers.</p>
+
+        <div id="signupList" class="signup-list"></div>
+
+        <button id="signUpAnotherBtn" class="btn btn-primary">Sign up another person</button>
+        <a href="roster.html" class="btn btn-gold roster-link-btn">See who's signed up</a>
+        <div id="hubMsg" class="alert alert-info hidden" style="margin-top:16px;"></div>
+      </section>
+
+      <!-- ============ LOADING ============ -->
+      <section id="loadingCard" class="card locked-card">
+        <p class="sub" style="margin:8px 0;"><span class="spinner" style="border-color:rgba(46,74,52,.25);border-top-color:var(--forest);"></span>Loading…</p>
+      </section>
+    </main>
+
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

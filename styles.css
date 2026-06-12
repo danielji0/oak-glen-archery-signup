@@ -1,0 +1,309 @@
+/* ============================================================
+   Oak Glen Archery — Theme
+   Earthy / outdoorsy palette inspired by oakglen.org
+   (pines & oaks: forest green, warm gold/tan, cream)
+   ============================================================ */
+
+:root {
+  --forest:      #2e4a34;   /* deep pine green   */
+  --forest-dark: #223a28;
+  --forest-soft: #3b5e43;
+  --gold:        #b8894b;   /* warm oak / tan    */
+  --gold-dark:   #9a6f37;
+  --cream:       #f6f1e7;   /* paper / background */
+  --cream-card:  #fffdf8;
+  --ink:         #2b2b26;   /* body text         */
+  --ink-soft:    #5d5d52;
+  --line:        #e3dccb;
+  --danger:      #a3422e;
+  --danger-dark: #8a3322;
+  --ok:          #3b6b43;
+  --shadow:      0 8px 30px rgba(34, 58, 40, 0.12);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI",
+               Roboto, Helvetica, Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+h1, h2, h3, .serif {
+  font-family: "Merriweather", Georgia, "Times New Roman", serif;
+}
+
+/* ---------- Page frame ---------- */
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* subtle "treeline" gradient backdrop */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(1200px 500px at 50% -10%, rgba(59, 94, 67, 0.18), transparent 70%),
+    linear-gradient(180deg, var(--cream) 0%, #efe7d6 100%);
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  background: var(--forest);
+  color: var(--cream);
+  text-align: center;
+  padding: 28px 20px 22px;
+  border-bottom: 4px solid var(--gold);
+}
+.site-header .eyebrow {
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  color: var(--gold);
+  margin: 0 0 6px;
+  font-weight: 700;
+}
+.site-header h1 {
+  margin: 0;
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  font-weight: 900;
+  line-height: 1.1;
+}
+.site-header .tagline {
+  margin: 8px 0 0;
+  font-size: 0.95rem;
+  color: #d9e2d2;
+  font-style: italic;
+}
+
+/* ---------- Main card ---------- */
+main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  padding: 32px 18px 48px;
+}
+.card {
+  width: 100%;
+  max-width: 540px;
+  background: var(--cream-card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  padding: 30px 28px 34px;
+}
+.card h2 {
+  margin: 0 0 4px;
+  font-size: 1.35rem;
+  color: var(--forest);
+}
+.card .sub {
+  margin: 0 0 22px;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+/* ---------- Form ---------- */
+.field { margin-bottom: 18px; }
+.field label {
+  display: block;
+  font-weight: 700;
+  font-size: 0.92rem;
+  margin-bottom: 6px;
+  color: var(--forest-dark);
+}
+.field .req { color: var(--gold-dark); }
+
+.field input,
+.field select {
+  width: 100%;
+  padding: 12px 13px;
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--ink);
+  background: #fff;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.field select {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%239a6f37' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 38px;
+}
+.field input:focus,
+.field select:focus {
+  outline: none;
+  border-color: var(--forest-soft);
+  box-shadow: 0 0 0 3px rgba(59, 94, 67, 0.16);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-block;
+  width: 100%;
+  padding: 14px 18px;
+  font-size: 1.02rem;
+  font-weight: 800;
+  font-family: inherit;
+  border: none;
+  border-radius: 11px;
+  cursor: pointer;
+  transition: transform 0.05s, background 0.15s, opacity 0.15s;
+}
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.btn-primary { background: var(--forest); color: #fff; }
+.btn-primary:hover:not(:disabled) { background: var(--forest-soft); }
+
+.btn-gold { background: var(--gold); color: #2b2117; }
+.btn-gold:hover:not(:disabled) { background: var(--gold-dark); color:#fff; }
+
+.btn-danger { background: transparent; color: var(--danger); border: 1.5px solid var(--danger); }
+.btn-danger:hover:not(:disabled) { background: var(--danger); color: #fff; }
+
+.btn-ghost { background: transparent; color: var(--ink-soft); border: 1.5px solid var(--line); }
+.btn-ghost:hover:not(:disabled) { background: #f1ead9; }
+
+.btn-row { display: flex; gap: 12px; margin-top: 6px; }
+.btn-row .btn { width: auto; flex: 1; }
+
+/* ---------- States: confirmation / locked ---------- */
+.locked-card { text-align: center; }
+.checkmark {
+  width: 64px; height: 64px;
+  margin: 4px auto 14px;
+  border-radius: 50%;
+  background: rgba(59, 107, 67, 0.12);
+  display: grid; place-items: center;
+}
+.checkmark svg { width: 34px; height: 34px; stroke: var(--ok); }
+.summary {
+  text-align: left;
+  background: #f3efe3;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin: 18px 0 22px;
+}
+.summary dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; }
+.summary dt { color: var(--ink-soft); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.summary dd { margin: 0; font-weight: 700; color: var(--forest-dark); }
+
+.signup-list { margin: 0 0 18px; text-align: left; }
+.signup-item { margin-bottom: 14px; }
+.signup-item:last-child { margin-bottom: 0; }
+.signup-item .summary { margin: 0 0 10px; }
+.signup-item-actions { margin-top: 0; }
+.form-actions .btn-primary { flex: 1; }
+.roster-link-btn { display: block; margin-top: 12px; text-decoration: none; }
+
+/* ---------- Public roster (by age group) ---------- */
+.roster-card { max-width: 620px; }
+.roster-bar {
+  display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+  justify-content: space-between; margin-bottom: 18px;
+}
+.roster-bar .count { margin: 0; color: var(--ink-soft); font-size: 0.95rem; }
+.roster-refresh { width: auto; padding: 9px 16px; }
+.roster-groups { text-align: left; margin-bottom: 22px; }
+.age-group-block { margin-bottom: 20px; }
+.age-group-block:last-child { margin-bottom: 0; }
+.age-group-heading {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+  color: var(--forest);
+  font-family: "Merriweather", Georgia, serif;
+  border-bottom: 2px solid var(--gold);
+  padding-bottom: 6px;
+}
+.name-list {
+  margin: 0;
+  padding: 0 0 0 4px;
+  list-style: none;
+}
+.name-list li {
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line);
+  font-weight: 600;
+  color: var(--forest-dark);
+}
+.name-list li:last-child { border-bottom: none; }
+.roster-empty { text-align: center; color: var(--ink-soft); margin: 24px 0; }
+.roster-actions { margin-top: 8px; }
+.roster-actions .btn { text-decoration: none; text-align: center; }
+.site-header .header-link { color: var(--gold); text-decoration: underline; }
+.site-header .header-link:hover { color: #fff; }
+
+/* ---------- Alerts ---------- */
+.alert {
+  border-radius: 10px;
+  padding: 11px 14px;
+  font-size: 0.92rem;
+  margin-bottom: 16px;
+}
+.alert-error { background: #fbe9e4; border: 1px solid #e8c3b8; color: var(--danger-dark); }
+.alert-info  { background: #eaf1e7; border: 1px solid #cfe0c8; color: var(--forest-dark); }
+
+.hidden { display: none !important; }
+
+/* ---------- Spinner ---------- */
+.spinner {
+  display: inline-block;
+  width: 16px; height: 16px;
+  border: 2.5px solid rgba(255,255,255,0.45);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  vertical-align: -3px;
+  margin-right: 8px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  text-align: center;
+  padding: 18px;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
+/* ============================================================
+   Admin dashboard
+   ============================================================ */
+.admin-wrap { max-width: 1000px; margin: 0 auto; padding: 24px 18px 60px; width: 100%; }
+.admin-bar {
+  display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+  justify-content: space-between; margin-bottom: 18px;
+}
+.admin-bar .count { color: var(--ink-soft); font-size: 0.9rem; }
+.admin-bar input[type="search"] {
+  padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 10px;
+  font-size: 0.95rem; min-width: 220px; font-family: inherit;
+}
+.table-scroll { overflow-x: auto; background: var(--cream-card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); }
+table.roster { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+table.roster th, table.roster td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+table.roster thead th {
+  background: var(--forest); color: var(--cream); position: sticky; top: 0;
+  cursor: pointer; user-select: none; font-weight: 700;
+}
+table.roster thead th:hover { background: var(--forest-soft); }
+table.roster thead th .arrow { opacity: 0.5; font-size: 0.8em; margin-left: 5px; }
+table.roster thead th.sorted .arrow { opacity: 1; color: var(--gold); }
+table.roster tbody tr:nth-child(even) { background: #faf6ec; }
+table.roster tbody tr:hover { background: #f0ead9; }
+.empty-state { text-align: center; padding: 50px 20px; color: var(--ink-soft); }

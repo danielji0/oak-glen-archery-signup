@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+  <title>Oak Glen Archery — Who's Signed Up</title>
+  <meta name="description" content="See who has signed up for archery at Oak Glen." />
+  <meta name="theme-color" content="#2e4a34" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <p class="eyebrow">Oak Glen</p>
+      <h1>Oak Glen Archery</h1>
+      <p class="tagline">Who's signed up</p>
+    </header>
+
+    <main>
+      <section class="card roster-card">
+        <div class="roster-bar">
+          <p class="count" id="count">Loading…</p>
+          <button type="button" class="btn btn-ghost roster-refresh" id="refreshBtn">Refresh</button>
+        </div>
+
+        <div id="errorBox" class="alert alert-error hidden"></div>
+        <div id="rosterGroups" class="roster-groups"></div>
+
+        <div class="btn-row roster-actions">
+          <a href="index.html" class="btn btn-primary">Sign up</a>
+          <a href="index.html#manage" class="btn btn-gold">Manage my signups</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="roster-view.js"></script>
+  <script>
+  (function () {
+    "use strict";
+    var container = document.getElementById("rosterGroups");
+    var countEl = document.getElementById("count");
+    var errorBox = document.getElementById("errorBox");
+
+    function showError(msg) {
+      errorBox.textContent = msg;
+      errorBox.classList.remove("hidden");
+    }
+    function hideError() { errorBox.classList.add("hidden"); }
+
+    function load() {
+      hideError();
+      countEl.textContent = "Loading…";
+      RosterView.fetchRoster()
+        .then(function (rows) {
+          RosterView.renderRoster(container, rows, { countEl: countEl });
+        })
+        .catch(function (err) {
+          showError(err.message || "Couldn't load the roster.");
+          countEl.textContent = "";
+          container.innerHTML = "";
+        });
+    }
+
+    document.getElementById("refreshBtn").addEventListener("click", load);
+    load();
+  })();
+  </script>
+</body>
+</html>

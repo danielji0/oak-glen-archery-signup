@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oak Glen Archery — Roster (Admin)</title>
+  <meta name="theme-color" content="#2e4a34" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <p class="eyebrow">Oak Glen</p>
+      <h1>Archery Roster</h1>
+      <p class="tagline">Staff view — click any column to sort</p>
+    </header>
+
+    <div class="admin-wrap">
+      <div class="admin-bar">
+        <input type="search" id="search" placeholder="Search name, age group, city…" />
+        <div style="display:flex;gap:10px;align-items:center;">
+          <span class="count" id="count">Loading…</span>
+          <button class="btn btn-ghost" id="refreshBtn" style="width:auto;padding:9px 16px;">Refresh</button>
+        </div>
+      </div>
+
+      <div id="errorBox" class="alert alert-error hidden"></div>
+
+      <div class="table-scroll">
+        <table class="roster" id="roster">
+          <thead>
+            <tr>
+              <th data-key="firstName">First Name <span class="arrow"></span></th>
+              <th data-key="lastName">Last Name <span class="arrow"></span></th>
+              <th data-key="activity">Activity <span class="arrow"></span></th>
+              <th data-key="grade">Age group <span class="arrow"></span></th>
+              <th data-key="locality">Locality <span class="arrow"></span></th>
+              <th data-key="timestamp" data-type="date">Signed Up <span class="arrow"></span></th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+        <div id="emptyState" class="empty-state hidden">No signups yet.</div>
+      </div>
+      <p class="site-footer" style="text-align:left;">
+        Tip: you can also open the linked Google Sheet directly to sort, filter, or export to Excel/CSV.
+      </p>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script>
+  (function () {
+    "use strict";
+    var rows = [];
+    var sortKey = "lastName";
+    var sortDir = 1; // 1 asc, -1 desc
+    var tbody = document.getElementById("tbody");
+    var countEl = document.getElementById("count");
+    var errorBox = document.getElementById("errorBox");
+    var emptyState = document.getElementById("emptyState");
+    var searchEl = document.getElementById("search");
+
+    function showError(m) { errorBox.textContent = m; errorBox.classList.remove("hidden"); }
+    function hideError() { errorBox.classList.add("hidden"); }
+
+    function fmtDate(v) {
+      if (!v) return "";
+      var d = new Date(v);
+      if (isNaN(d)) return String(v);
+      return d.toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+    }
+
+    function compare(a, b, key, type) {
+      var av = a[key], bv = b[key];
+      if (type === "num") return (Number(av) || 0) - (Number(bv) || 0);
+      if (type === "date") return new Date(av) - new Date(bv);
+      return String(av).toLowerCase().localeCompare(String(bv).toLowerCase());
+    }
+
+    function render() {
+      var q = searchEl.value.trim().toLowerCase();
+      var view = rows.filter(function (r) {
+        if (!q) return true;
+        return [r.firstName, r.lastName, r.activity, r.grade, r.locality]
+          .join(" ").toLowerCase().indexOf(q) !== -1;
+      });
+
+      var th = document.querySelector('th[data-key="' + sortKey + '"]');
+      var type = th ? th.getAttribute("data-type") : "";
+      view.sort(function (a, b) { return compare(a, b, sortKey, type) * sortDir; });
+
+      tbody.innerHTML = "";
+      view.forEach(function (r) {
+        var tr = document.createElement("tr");
+        [
+          r.firstName, r.lastName, r.activity, r.grade, r.locality, fmtDate(r.timestamp),
+        ].forEach(function (val) {
+          var td = document.createElement("td");
+          td.textContent = val == null ? "" : val;
+          tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+      });
+
+      countEl.textContent = view.length + (view.length === 1 ? " camper" : " campers");
+      emptyState.classList.toggle("hidden", view.length !== 0);
+
+      document.querySelectorAll("th[data-key]").forEach(function (h) {
+        var arrow = h.querySelector(".arrow");
+        if (h.getAttribute("data-key") === sortKey) {
+          h.classList.add("sorted");
+          arrow.textContent = sortDir === 1 ? "▲" : "▼";
+        } else {
+          h.classList.remove("sorted");
+          arrow.textContent = "↕";
+        }
+      });
+    }
+
+    document.querySelectorAll("th[data-key]").forEach(function (h) {
+      h.addEventListener("click", function () {
+        var key = h.getAttribute("data-key");
+        if (sortKey === key) sortDir *= -1;
+        else { sortKey = key; sortDir = 1; }
+        render();
+      });
+    });
+
+    searchEl.addEventListener("input", render);
+    document.getElementById("refreshBtn").addEventListener("click", load);
+
+    function load() {
+      hideError();
+      countEl.textContent = "Loading…";
+      if (!CONFIG.ENDPOINT || CONFIG.ENDPOINT.indexOf("script.google.com") === -1) {
+        showError("Set CONFIG.ENDPOINT in config.js first.");
+        countEl.textContent = "";
+        return;
+      }
+      fetch(CONFIG.ENDPOINT, { method: "GET" })
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          rows = (res && res.rows) || [];
+          render();
+        })
+        .catch(function (err) {
+          showError("Couldn't load the roster (" + err.message + "). " +
+            "You can always open the Google Sheet directly.");
+          countEl.textContent = "";
+        });
+    }
+
+    load();
+  })();
+  </script>
+</body>
+</html>
